@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>帮我助力一下</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f3f4f6;padding:20px;font-family:-apple-system,"PingFang SC",sans-serif;color:#111}
+.box{max-width:640px;margin:auto}
+.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:24px;margin-bottom:18px}
+.txt{font-size:22px;line-height:1.7;font-weight:700;white-space:pre-wrap;word-break:break-all}
+.btn{width:100%;margin-top:20px;padding:17px;border:0;border-radius:9px;background:#6288c7;color:#fff;font-size:20px;font-weight:700}
+.btn:active{opacity:.9}
+.notice{font-size:20px;line-height:1.7;text-align:center}
+.title{text-align:center;font-size:25px;font-weight:800;margin-bottom:20px}
+.step{font-size:22px;line-height:2.3}
+.msg{margin-top:12px;text-align:center;color:#238b45;font-size:16px;min-height:24px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="card">
+    <div class="txt" id="txt"></div>
+    <button class="btn" id="btn">复制口令</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="notice">如果复制打开不跳转，就过 2 分钟重新打开链接，获取最新口令复制助力</div>
+  </div>
+
+  <div class="card">
+    <div class="title">操作流程</div>
+    <div class="step">
+      <div>① 点击上方按钮，复制口令。</div>
+      <div>② 打开活动口令指定的 APP。</div>
+      <div>③ 参加助力、砍价、等活动。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const shareText = "5 CA1201 å💣🙈🫡🌺😼😹å De锝Wu物正在参与星愿打卡领好礼活动，帮我助力https://dus3.com/t/A/HnvTh7kXq";
+
+const txt = document.getElementById("txt");
+const btn = document.getElementById("btn");
+const msg = document.getElementById("msg");
+txt.innerText = shareText;
+
+function copyFallback(){
+  const ta = document.createElement("textarea");
+  ta.value = shareText;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+btn.onclick = async function(){
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareText);
+    } else {
+      copyFallback();
+    }
+    msg.innerText = "✅ 复制成功，去打开 APP";
+  } catch(e) {
+    copyFallback();
+    msg.innerText = "✅ 已尝试复制，请手动长按文字";
+  }
+};
+</script>
+</body>
+</html>
